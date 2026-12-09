@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from "react";
+import EmptyCart from "../assets/empty_cart.svg";
+import { Link } from "react-router-dom";
 
 const Cart = ({ cart, changeQuantity, removeItem }) => {
   const subTotal = () => {
@@ -42,7 +44,12 @@ const Cart = ({ cart, changeQuantity, removeItem }) => {
                           <span className="cart__book--price">
                             ${(book.salePrice || book.originalPrice).toFixed(2)}
                           </span>
-                          <button className="cart__book--remove" onClick={() => removeItem(book)}>Remove</button>
+                          <button
+                            className="cart__book--remove"
+                            onClick={() => removeItem(book)}
+                          >
+                            Remove
+                          </button>
                         </div>
                       </div>
                       <div className="cart__quantity">
@@ -68,28 +75,39 @@ const Cart = ({ cart, changeQuantity, removeItem }) => {
                 })}
               </div>
             </div>
-            <div className="total">
-              <div className="total__item total__sub-total">
-                <span>Subtotal</span>
-                <span>${subTotal().toFixed(2)}</span>
+            {cart.length === 0 && (
+              <div className="cart__empty">
+                <img src={EmptyCart} alt="" className="cart__empty--img" />
+                <h2>You don't have any books in your cart!</h2>
+                <Link to="/books">
+                  <button className="btn">Browse Books</button>
+                </Link>
               </div>
-              <div className="total__item total__tax">
-                <span>Tax</span>
-                <span>${(subTotal() * 0.091).toFixed(2)}</span>
+            )}
+            {cart.length > 0 && (
+              <div className="total">
+                <div className="total__item total__sub-total">
+                  <span>Subtotal</span>
+                  <span>${subTotal().toFixed(2)}</span>
+                </div>
+                <div className="total__item total__tax">
+                  <span>Tax</span>
+                  <span>${(subTotal() * 0.091).toFixed(2)}</span>
+                </div>
+                <div className="total__item total__price">
+                  <span>Total</span>
+                  <span>${(subTotal() * 0.091 + subTotal()).toFixed(2)}</span>
+                </div>
+                <button
+                  className="btn btn__checkout no-cursor"
+                  onClick={() =>
+                    alert("Haven't gotten around to doing this yet :(")
+                  }
+                >
+                  Proceed to Checkout
+                </button>
               </div>
-              <div className="total__item total__price">
-                <span>Total</span>
-                <span>${((subTotal() * 0.091) + subTotal()).toFixed(2)}</span>
-              </div>
-              <button
-                className="btn btn__checkout no-cursor"
-                onClick={() =>
-                  alert("Haven't gotten around to doing this yet :(")
-                }
-              >
-                Proceed to Checkout
-              </button>
-            </div>
+            )}
           </div>
         </div>
       </main>
