@@ -28,6 +28,11 @@ function App() {
     );
   }
 
+  function removeItem(item) {
+    setCart(cart.filter(book => book.id !== item.id))
+    console.log("remove item", item);
+  }
+
   useEffect(() => {
     console.log(cart);
   }, [cart]);
@@ -47,7 +52,13 @@ function App() {
           />
           <Route
             path="/cart"
-            element={<Cart cart={cart} changeQuantity={changeQuantity} />}
+            element={
+              <Cart
+                cart={cart}
+                changeQuantity={changeQuantity}
+                removeItem={removeItem}
+              />
+            }
           />
         </Routes>
         <Footer />
